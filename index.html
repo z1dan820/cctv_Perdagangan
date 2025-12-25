@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCTV Publik Simalungun - NASA Style</title>
+<style>
+  /* Background luar angkasa */
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: radial-gradient(ellipse at bottom, #000000 0%, #0d0d0d 100%);
+    color: #0ff;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    text-align: center;
+    padding: 30px 10px 10px 10px;
+    font-size: 2.5rem;
+    color: #00ffff;
+    text-shadow: 0 0 15px #00ffff, 0 0 30px #0ff;
+  }
+
+  .cctv-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+  }
+
+  .video-frame {
+    position: relative; /* untuk clock */
+    background: rgba(10, 10, 30, 0.7);
+    border: 2px solid #00ffff;
+    border-radius: 50% / 20%; /* bentuk satelit ellipse */
+    overflow: hidden;
+    width: 350px;
+    height: 350px;
+    box-shadow: 0 0 30px #00ffff, 0 0 60px #0ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+  }
+
+  .video-frame:hover {
+    transform: scale(1.05) rotate(-2deg);
+    box-shadow: 0 0 50px #00ffff, 0 0 100px #0ff;
+  }
+
+  .video-frame h3 {
+    margin: 50px 0 5px 0; /* space untuk jam */
+    font-size: 1.1rem;
+    text-align: center;
+    color: #00ffff;
+    text-shadow: 0 0 8px #0ff;
+    z-index: 1;
+  }
+
+  iframe {
+    border: none;
+    width: 90%;
+    height: 70%;
+    border-radius: 50% / 20%;
+  }
+
+  /* Jam digital di atas frame */
+  .clock {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 255, 255, 0.2);
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    color: #00ffff;
+    text-shadow: 0 0 10px #0ff, 0 0 20px #00ffff;
+    z-index: 2;
+  }
+
+  /* Background bintang-bintang */
+  .stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    z-index: -1;
+    box-shadow: 
+      100px 200px #fff,
+      500px 800px #fff,
+      700px 400px #fff,
+      1200px 900px #fff,
+      1500px 300px #fff,
+      1800px 700px #fff,
+      2000px 100px #fff;
+    animation: twinkle 3s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0% {opacity: 0.6;}
+    100% {opacity: 1;}
+  }
+
+  /* Responsif untuk tablet & mobile */
+  @media(max-width: 1024px) {
+    .video-frame {
+      width: 300px;
+      height: 300px;
+    }
+    iframe {
+      height: 65%;
+    }
+    .clock {
+      font-size: 0.9rem;
+      padding: 4px 8px;
+    }
+  }
+
+  @media(max-width: 600px) {
+    .video-frame {
+      width: 220px;
+      height: 220px;
+    }
+    iframe {
+      height: 60%;
+    }
+    .clock {
+      font-size: 0.8rem;
+      padding: 3px 6px;
+    }
+    h1 {
+      font-size: 2rem;
+    }
+  }
+
+  p.disclaimer {
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.7;
+    margin: 30px 10px;
+    color: #0ff;
+  }
+
+  footer {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0,0,0,0.8);
+    color: #0ff;
+    font-size: 12px;
+    text-shadow: 0 0 5px #0ff;
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<h1>CCTV Perdagangan Tercinta</h1>
+
+<div class="cctv-container">
+
+    <!-- CCTV 4 -->
+    <div class="video-frame">
+        <div class="clock" id="clock1">00:00:00</div>
+        <h3>Segitiga Perdagangan</h3>
+        <iframe src="https://g3.ipcamlive.com/player/player.php?alias=6949e8fbe5371&mute=1&disableautofullscreen=1&disablefullscree
+n=1&disablezoombutton=1&disabletimelapseplayer=1&disablestorageplayer=1&websocketenabled=1" allowfullscreen></iframe>
+    </div>
+
+    <!-- Tambahkan CCTV lain dengan copy-paste video-frame -->
+    <!--
+    <div class="video-frame">
+        <div class="clock" id="clock2">00:00:00</div>
+        <h3>Nama CCTV Lain</h3>
+        <iframe src="URL_IFRAME_LAIN" allowfullscreen></iframe>
+    </div>
+    -->
+
+</div>
+
+<p class="disclaimer">
+Sumber: CCTV Pemkab Simalungun. Ditampilkan untuk tujuan informasi & publik.
+</p>
+
+<footer>
+  &copy; 2025 Fahrul Hamzidan Pulungan
+</footer>
+
+<script>
+function updateClock(id) {
+    const clock = document.getElementById(id);
+    if(!clock) return;
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2,'0');
+    const minutes = String(now.getMinutes()).padStart(2,'0');
+    const seconds = String(now.getSeconds()).padStart(2,'0');
+    clock.textContent = `${hours}:${minutes}:${seconds}`;
+}
+
+// Update setiap detik
+setInterval(() => {
+    updateClock('clock1');
+    // updateClock('clock2'); // uncomment jika ada CCTV lain
+}, 1000);
+</script>
+
+</body>
+</html>
